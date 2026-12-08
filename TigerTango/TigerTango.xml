@@ -1683,6 +1683,8 @@ ________________________________________________________________________________
  <button x="20" y="208" width="180" height="42" text="CLOSE" textsize="17" action="show_window 'single_output_warning' off" query="false" class="button_main" />
 </window>
 
+
+
 <window name="documentation" width="640" height="350" posx="right" posy="top" shown="false" resize="true" color="#252628" breakline="0">
  <visual x="0" y="0" width="640" height="64" name="tt_popup_header">
   <off color="#1B1C1E" radius="4" border="bordercolor" border_size="1" />
@@ -2133,36 +2135,36 @@ ________________________________________________________________________________
 					<size width="607" height="60"/>
 					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
 				</visual>
-				<line x="+389" y="+0" height="60" width="3" color="dark" highlight="" shadow="highlight" />
-				<line x="+110" y="+0" height="60" width="3" color="dark" highlight="" shadow="highlight" />
+				<line x="+309" y="+0" height="60" width="3" color="dark" highlight="" shadow="highlight" />
+				<line x="+90" y="+0" height="60" width="3" color="dark" highlight="" shadow="highlight" />
 								
 				<group name="safety_area" x="-60" y="+0">
- <textzone x="+0" y="+7" width="170" height="16" visibility="var_equal '$removeDoublePlaySafety' 1 ? false : var_equal '$deckSafetyOff' 1 ? false : true"><text fontsize="14" color="textoff2" align="center" text="SAFETY ON"/></textzone>
- <textzone x="+0" y="+7" width="170" height="16" visibility="var_equal '$removeDoublePlaySafety' 1 ? true : var_equal '$deckSafetyOff' 1"><text fontsize="14" color="#E5AB61" align="center" weight="bold" text="SAFETY OFF"/></textzone>
- <button x="+4" y="+29" width="78" height="26" query="var_equal '$removeDoublePlaySafety' 1" action="toggle '$removeDoublePlaySafety'">
+ <textzone x="+0" y="+7" width="150" height="16" visibility="var_equal '$removeDoublePlaySafety' 1 ? false : var_equal '$deckSafetyOff' 1 ? false : true"><text fontsize="14" color="textoff2" align="center" text="SAFETY ON"/></textzone>
+ <textzone x="+0" y="+7" width="150" height="16" visibility="var_equal '$removeDoublePlaySafety' 1 ? true : var_equal '$deckSafetyOff' 1"><text fontsize="14" color="#E5AB61" align="center" weight="bold" text="SAFETY OFF"/></textzone>
+ <button x="+4" y="+29" width="68" height="26" query="var_equal '$removeDoublePlaySafety' 1" action="toggle '$removeDoublePlaySafety'">
   <off shape="square" color="#244339" radius="4" border="bordercolor" border_size="1"/>
   <on shape="square" color="#86501D" radius="4" border="bordercolor" border_size="1"/>
-  <text fontsize="14" color="#E8F4ED" colorselected="#FFFFFF" weight="bold" align="center" action="var_equal '$removeDoublePlaySafety' 1 ? get_text 'PLAY OFF' : get_text 'PLAY ON'"/>
+  <text fontsize="13" color="#E8F4ED" colorselected="#FFFFFF" weight="bold" align="center" action="var_equal '$removeDoublePlaySafety' 1 ? get_text 'PLAY OFF' : get_text 'PLAY ON'"/>
   <tooltip>Prevent both decks playing aloud together.\nClick to toggle protection.</tooltip>
  </button>
- <button x="+88" y="+29" width="78" height="26" query="var_equal '$deckSafetyOff' 1" action="toggle '$deckSafetyOff'">
+ <button x="+78" y="+29" width="68" height="26" query="var_equal '$deckSafetyOff' 1" action="toggle '$deckSafetyOff'">
   <off shape="square" color="#244339" radius="4" border="bordercolor" border_size="1"/>
   <on shape="square" color="#86501D" radius="4" border="bordercolor" border_size="1"/>
-  <text fontsize="14" color="#E8F4ED" colorselected="#FFFFFF" weight="bold" align="center" action="var_equal '$deckSafetyOff' 1 ? get_text 'LOAD OFF' : get_text 'LOAD ON'"/>
+  <text fontsize="13" color="#E8F4ED" colorselected="#FFFFFF" weight="bold" align="center" action="var_equal '$deckSafetyOff' 1 ? get_text 'LOAD OFF' : get_text 'LOAD ON'"/>
   <tooltip>Block deck loading during Auto.\nAdd tracks to the Auto list.\nClick to toggle; amber OFF allows loading.</tooltip>
  </button>
 </group>
 
 				<textzone>
-					<pos x="+110" y="+7"/>
-					<size width="279" height="16"/>
+					<pos x="+121" y="+7"/>
+					<size width="157" height="16"/>
 					<text fontsize="14" color="textoff2" align="center" text="WARNING LIGHTS" localize="true"/>
 				</textzone>
-				<!-- Ten warning lights share one row beneath the heading, with equal spacing. -->
-				<panel name = "Warning Light Row" y="+0" x="+110">
+				<!-- Limiter and AutoGain flank the heading; eight warnings retain their size below. -->
+				<panel name = "Warning Light Row" y="+0" x="+90">
 				<panel name="automix_click_warning" visibility="setting 'automixDoubleCLick' 'nothing' ? false: true">
 					<button class="button_master" text="⚠️"  query="var_equal '$ignoreDblClickInd' 1 ? false : not setting 'automixDoubleCLick' 'nothing' ? true: false"
-					textsize="14" x="+6" y="+30" height="25" width="24"
+					textsize="14" x="+3" y="+30" height="25" width="24"
 						action="setting 'automixDoubleCLick' 'nothing'" rightclick="toggle '$ignoreDblClickInd'">
 						<tooltip>Click: disable Auto-list double-click.\nRight click: toggle warning.</tooltip>
 					</button>
@@ -2171,7 +2173,7 @@ ________________________________________________________________________________
 				<panel name="hitting_limiter_warning" visibility="get_limiter & pulse 10000ms"> 
 					<button class="button_master" text="⚠️" query="get_limiter & pulse 2000ms" 
 						action="master_volume -15%"
-					textsize="14" x="+33" y="+30" height="25" width="24">
+					textsize="14" x="+3" y="+3" height="25" width="24">
 						<tooltip>Limiter active! Click: lower master 15%.\nSet zeroDB to -3 dB to reduce clipping.</tooltip>
 					</button>
 				</panel>
@@ -2182,7 +2184,7 @@ ________________________________________________________________________________
 			
 				<button class="button_master" text="⚠️" 
 					query="true"
-					textsize="14" x="+60" y="+30" height="25" width="24"
+					textsize="14" x="+30" y="+30" height="25" width="24"
 					action="setting 'automixMode' 'no mix'" rightclick="setting 'automixMode' 'skip silence'">
 					<tooltip>Automix may clip track endings.\nClick: Back-to-Back.\nRight click: Skip Silence.</tooltip>
 				</button>
@@ -2190,7 +2192,7 @@ ________________________________________________________________________________
 
 				<panel name="automix_setting_warnings" visibility="not setting 'autoMixTempoMode' 'normal tempo' ? true: setting 'automixSkipLength' ? true : setting 'automixMaxLength'">
 					<button class="button_master" text="⚠️" query="true"
-					textsize="14" x="+87" y="+30" height="25" width="24"
+					textsize="14" x="+57" y="+30" height="25" width="24"
 						action="setting 'autoMixTempoMode' 'normal tempo' & setting 'automixSkipLength' 0 & setting 'automixMaxLength' 0">
 						<tooltip>Click: restore normal Auto tempo\nand set skip length to 0.</tooltip>
 					</button>
@@ -2198,7 +2200,7 @@ ________________________________________________________________________________
 
 				<panel name="positive_fade_length_warning" visibility="setting 'fadeLength'">
 					<button class="button_master" text="⚠️" query="true"
-					textsize="14" x="+114" y="+30" height="25" width="24"
+					textsize="14" x="+84" y="+30" height="25" width="24"
 						action="setting 'fadeLength' 0 & setting 'fadeLength' -3" rightclick="setting 'fadeLength' 0">
 						<tooltip>Auto fade may cut track endings.\nClick: 3-second gap. Right click: no gap.</tooltip>
 					</button>
@@ -2206,7 +2208,7 @@ ________________________________________________________________________________
 
 				<panel name="crossfader_not_disabled_warning" visibility="not crossfader_disable ? true : deck 1 fader_start ? true : deck 2 fader_start">
 					<button class="button_master" text="⚠️" query="true"
-					textsize="14" x="+141" y="+30" height="25" width="24"
+					textsize="14" x="+111" y="+30" height="25" width="24"
 						action="crossfader_disable on & deck 1 fader_start off & deck 2 fader_start off">
 						<tooltip>Crossfader or Fader Start enabled.\nClick to disable both.</tooltip>
 					</button>
@@ -2217,7 +2219,7 @@ ________________________________________________________________________________
 						class="button_master" text="⚠️"
 						query="var_equal '$ignoreCueSettingsInd' 1 ? false : true"
 						rightclick="toggle '$ignoreCueSettingsInd'"
-					textsize="14" x="+168" y="+30" height="25" width="24"
+					textsize="14" x="+138" y="+30" height="25" width="24"
 						action="deck 1 setting 'smartLoop' off & deck 2 setting 'smartLoop' off">
 						<tooltip>Click: disable Smart Loop on both decks.\nKeep exact cue positions.\nRight click: ignore warning.</tooltip>
 					</button>
@@ -2226,7 +2228,7 @@ ________________________________________________________________________________
 						visibility="auto_pitch_lock ? true : auto_match_key ? true : 
 									auto_pitch_lock ? true : not setting 'autoBPMMatch' 'no'"> 
 					<button class="button_master" text="⚠️" query="true"
-					textsize="14" x="+195" y="+30" height="25" width="24"
+					textsize="14" x="+165" y="+30" height="25" width="24"
 						action="auto_match_bpm off & auto_match_key off & auto_pitch_lock off & setting 'autoBPMMatch' 'no'">
 						<tooltip>Auto match BPM, key, or pitch are turned on.\nClick to turn settings off.</tooltip>
 					</button>
@@ -2234,14 +2236,14 @@ ________________________________________________________________________________
 					</panel>
 					<panel name="reset_gain_on_load_warning" visibility="not setting 'resetGainOnLoad'"> 
 					<button class="button_master" text="⚠️" query="true"
-					textsize="14" x="+222" y="+30" height="25" width="24"
+					textsize="14" x="+192" y="+30" height="25" width="24"
 						action="setting 'resetGainOnLoad'">
 						<tooltip>Gain reset is off; volume may vary.\nClick to enable resetGainOnLoad.</tooltip>
 					</button>
 					</panel>
 					<panel name="auto_gain_warning" visibility="setting 'autoGain' 'no' ? true : setting 'autoGain' 'remember' ? true : false"> 
 					<button class="button_master" text="⚠️" 
-					textsize="14" x="+249" y="+30" height="25" width="24"
+					textsize="14" x="+192" y="+3" height="25" width="24"
 						action="setting 'autoGain' 'auto'"
 						rightclick="toggle '@$hideAutoGainWarning'"
 						query="var_equal '@$hideAutoGainWarning' 1">
@@ -2251,32 +2253,51 @@ ________________________________________________________________________________
 				</panel>
 				</group>
 
-		<!-- Center the 144-wide control pair in the 158-wide options compartment: 7-unit side margins. -->
+		<!-- Keep the controls in place and label each row in the space to their left. -->
 		<group name="options_area" x="+496" y="+64">
+        <textzone>
+            <pos x="-83" y="+0"/><size width="76" height="21"/>
+            <text fontsize="14" color="textoff2" align="right" valign="center" text="LAYOUT" localize="true"/>
+        </textzone>
+        <textzone>
+            <pos x="-83" y="+25"/><size width="76" height="21"/>
+            <text fontsize="14" color="textoff2" align="right" valign="center" text="OPTIONS" localize="true"/>
+        </textzone>
+        <menu tooltip="Select the skin layout.">
+            <pos x="+0" y="+0"/><size width="90" height="21"/>
+            <off shape="square" color="buttonoff1" color2="buttonoff2" radius="4" border_size="1" border="bordercolor"/>
+            <text dx="8" width="60" weight="bold" fontsize="14" important="true" color="textoff3" colorover="textover" align="left" text="FULL"/>
+            <icon dx="35" sysicon="chevrondown" height="12" width="12" color="textoff2" colorover="textover" colordown="texton"/>
+            <item text="SIMPLE" action="load_skin ':Simple'" check="false"/>
+            <item text="FULL" action="load_skin ':TigerTango'" check="true"/>
+        </menu>
 
-		<group name="window_panel" x="+0" y="+0">
+
+		<group name="window_panel" x="+0" y="+25">
 			<visual>
 				<pos x="+0" y="+0"/>
-				<size width="90" height="46"/>
+				<size width="90" height="21"/>
 				<off shape="square" color="buttonoff1" color2="buttonoff2"  radius="4" border_size="1"  border="bordercolor"/>
 			</visual>
 			<menu tooltip="Open TigerTango menu.">
-                <pos x="+0" y="+0"/><size width="90" height="46"/>
+                <pos x="+0" y="+0"/><size width="90" height="21"/>
 				<text dx="10" width="60" weight="bold" fontsize="14" color="textoff3" colorover="textover" align="left" 
 						text="MENU" localize="true" important="true"/>
 				<!-- Color Scheme -->
-				<icon dx="30" dy="-1" sysicon="chevrondown" height="17" width="17" color="textoff2" colorover="textover" colordown="texton"/>
-				<item text="DOCS" action="show_window 'documentation'" check="show_window 'documentation'"/>
-                <item text="LOGIN" action="connect"/>
-                <item text="DONATE" action="show_window 'donate'" check="show_window 'donate'"/>
-                <separator/>
+				<icon dx="30" dy="-1" sysicon="chevrondown" height="12" width="12" color="textoff2" colorover="textover" colordown="texton"/>
+				<item text="LOGIN" action="connect" hascheck="false"/>
+                <item text="`get_username`" action="connect" hascheck="false"/>
+                <separator text="Help"/>
+                <item text="📖 DOCS" action="show_window 'documentation'" check="show_window 'documentation'"/>
+                <item text="❤️ DONATE" action="show_window 'donate'" check="show_window 'donate'"/>
+                <separator text="Windows"/>
                 <item text="🌊 WAVEFORM" localize="true" action="show_window 'Waveform'" check="show_window 'Waveform'"/>
 				<item text="🌐 BROWSER" localize="true" action="show_window 'BrowserWindow'" check="show_window 'BrowserWindow'"/>
 				<item text="🔍 SEARCH" localize="true" action="show_window 'SearchWindow'" check="show_window 'SearchWindow'"/>
 				<item text="🗂️ SIDEVIEW" localize="true" action="show_window 'SideviewWindow'" check="show_window 'SideviewWindow'"/>
 				<item text="📄 SIDELIST" localize="true" action="show_window 'SidelistWindow'" check="show_window 'SidelistWindow'"/>
 				<item text="📝 INFO" localize="true" action="show_window 'BrowserInfoWindow'" check="show_window 'BrowserInfoWindow'"/>
-				<separator/>
+				<separator text="Settings"/>
 				
 				<submenu text="🔁 Auto duplicates">
 					<item text="Play with Auto off; ask every time" action="set '@$ttDuplicateAction' 0" check="var_equal '@$ttDuplicateAction' 1 ? false : var_equal '@$ttDuplicateAction' 4 ? false : true"/>
@@ -2345,8 +2366,8 @@ ________________________________________________________________________________
 </group>
 <group name="mixer" x="764" y="-25" width="1920-764-764" height="500">
 	<visual>
-		<pos x="-123" y="+32"/>
-		<size width="640" height="195"/>
+		<pos x="-127" y="+32"/>
+		<size width="649" height="195"/>
 		<off shape="square" color="mixerbackground" border_size="1" border="bordercolor" radius="4"/>
 	</visual>
 <line x="+0" y="+42" height="180" width="3" color="dark" highlight="" shadow="highlight" />
@@ -3426,8 +3447,8 @@ ________________________________________________________________________________
 <group name="automix_panel" x="640" y="211-4">
 	<panel  visibility="not browser_zoom">
 	<visual>
-		<pos x="+0" y="-5"/>
-		<size width="640" height="425+4"/>
+		<pos x="-4" y="-5"/>
+		<size width="650" height="425+4"/>
 		<off shape="square" color="browserback" border_size="1" border="bordercolor" radius="4"/>
 	</visual>
 
@@ -3448,8 +3469,8 @@ ________________________________________________________________________________
 	<!-- With browser zoomed -->
 	<panel  visibility="browser_zoom">
 	<visual>
-		<pos x="+0" y="-5"/>
-		<size width="640" height="425-170-25+4+5"/>
+		<pos x="-4" y="-5"/>
+		<size width="650" height="425-170-25+4+5"/>
 		<off shape="square" color="browserback" border_size="1" border="bordercolor" radius="4"/>
 	</visual>
 
@@ -3478,12 +3499,13 @@ ________________________________________________________________________________
 </browser>
 
 
+<!-- Stop naturally at track end, including after an interrupted Play Two run. -->
+<onload action="setting 'keepPlayingPastEnd' off"/>
 <oninit action="setting_setdefault skinWaveformType 'shapes'"/>
 <oninit action="setting_setdefault coverflow 'smart'"/>
 <oninit action="setting_setdefault browserPadding 50%"/>
 <oninit action="deck all effect_3slots_layout off"/>
-<!-- Keep the EQ spread on Default whenever this skin loads. -->
-<oninit action="setting 'equalizerFrequencySpread' 'default'"/>
+<oninit action="setting_setdefault 'equalizerFrequencySpread' 'default'"/>
 <oninit action="repeat_start 'ttSkinInit' 300ms 1 &
 			crossfader_disable on &
 			deck 1 'faderStart' 'off' & deck 2 'faderStart' 'off' &
@@ -3574,7 +3596,7 @@ ________________________________________________________________________________
   <text fontsize="19" color="#FFFFFF" align="left" valign="center" multiline="yes" text="Pause cancels the check before pausing playback.&#10;Cancel keeps Auto off; removed entries stay removed." />
  </textzone>
  <button x="20" y="244" width="230" height="42" text="CANCEL CHECK" textsize="17" action="var_equal '$ttResumeChecking' 1 ? (multibutton 'tt_cancel_check') : show_window 'ttResumeProgress' off" query="false" class="button_main" />
-</window><window name="donate" posx="960" posy="center" width="660" height="410" color="#252628" resize="true" shown="false" breakline="0">
+</window><window name="donate" posx="960" posy="center" width="660" height="340" color="#252628" resize="true" shown="false" breakline="0">
  <visual x="0" y="0" width="660" height="64" name="tt_popup_header">
   <off color="#1B1C1E" radius="4" border="bordercolor" border_size="1" />
  </visual>
@@ -3584,29 +3606,27 @@ ________________________________________________________________________________
  <button x="608" y="16" width="32" height="32" text="" textsize="17" action="show_window 'donate' off" query="false" sysicon="close" iconsize="22" textcolor="texton" class="button_main" name="tt_popup_close">
   <tooltip>Close window</tooltip>
  </button>
- <resizezone name="tt_popup_resize" x="644" y="394" width="16" height="16" />
- <textzone x="20" y="80" width="620" height="52">
-  <text fontsize="19" color="#FFFFFF" align="left" valign="center" multiline="yes" text="TigerTango is free.&#10;Optional donations support these tango projects." />
- </textzone>
- <visual x="20" y="150" width="620" height="82">
+ <resizezone name="tt_popup_resize" x="644" y="324" width="16" height="16" />
+ <visual x="20" y="80" width="620" height="82">
   <off color="#1B1C1E" radius="4" border="bordercolor" border_size="1" />
  </visual>
- <textzone x="38" y="159" width="584" height="24">
+ <textzone x="38" y="89" width="584" height="24">
   <text fontsize="16" color="#FFFFFF" align="left" valign="center" weight="bold" text="VENMO" />
  </textzone>
- <textzone x="38" y="186" width="584" height="30">
+ <textzone x="38" y="116" width="584" height="30">
   <text fontsize="22" color="#FFFFFF" align="left" valign="center" text="@Sean-Ericson-1" />
  </textzone>
- <visual x="20" y="248" width="620" height="82">
+ <visual x="20" y="178" width="620" height="82">
   <off color="#1B1C1E" radius="4" border="bordercolor" border_size="1" />
  </visual>
- <textzone x="38" y="257" width="584" height="24">
+ <textzone x="38" y="187" width="584" height="24">
   <text fontsize="16" color="#FFFFFF" align="left" valign="center" weight="bold" text="ZELLE" />
  </textzone>
- <textzone x="38" y="284" width="584" height="30">
+ <textzone x="38" y="214" width="584" height="30">
   <text fontsize="22" color="#FFFFFF" align="left" valign="center" text="sericson0@gmail.com" />
  </textzone>
- <button x="20" y="348" width="180" height="42" text="CLOSE" textsize="17" action="show_window 'donate' off" query="false" class="button_main" />
+ <button x="20" y="278" width="180" height="42" text="CLOSE" textsize="17" action="show_window 'donate' off" query="false" class="button_main" />
 </window>
 <oninit action="show_window 'ttResumeWarning' off & show_window 'ttResumeProgress' off & show_window 'donate' off & repeat_stop 'ttResumeScan' & repeat_stop 'ttResumeRemove' & repeat_stop 'ttResumeSelect' & repeat_stop 'ttResumeVerify' & set '$ttResumeChecking' 0 & set '$ttResumeStage' 0 & show_window 'ttResumeProgress' off & set '$ttResumeStage' 0 & set '$ttResumeWarning' 0 & set '$ttResumeRemember' 0 & set '$ttResumeRemoveError' 0"/>
+
 </skin>
